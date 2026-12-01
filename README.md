@@ -33,7 +33,7 @@ docker compose up --build
 | API        | http://localhost:8000/api    |
 | PostgreSQL | localhost:5432 (internal)    |
 
-Migration dijalankan otomatis saat container Laravel start. Hentikan dengan `Ctrl+C`, hapus data dengan `docker compose down -v`.
+Migration dan seeder dijalankan otomatis saat container Laravel start. Hentikan dengan `Ctrl+C`, hapus data dengan `docker compose down -v`.
 
 ### Opsi B — Manual
 
@@ -47,7 +47,7 @@ composer install
 cp .env.example .env           # isi DB_PASSWORD sesuai PostgreSQL kamu
 php artisan key:generate
 # buat database kosong bernama garuda_test di PostgreSQL
-php artisan migrate
+php artisan migrate --seed     # --seed: isi data contoh
 php artisan serve              # http://127.0.0.1:8000
 ```
 
@@ -59,6 +59,15 @@ npm install
 cp .env.example .env.local     # API_URL=http://127.0.0.1:8000/api
 npm run dev                    # http://localhost:3000
 ```
+
+### Akun Demo (dari seeder)
+
+| Email           | Password     |
+| --------------- | ------------ |
+| `budi@test.com` | `rahasia123` |
+| `ani@test.com`  | `rahasia123` |
+
+Seeder membuat 25 post (3 halaman) milik Budi dan Ani secara bergantian, sehingga pagination dan aturan "hanya pemilik yang boleh edit/hapus" bisa langsung dicoba.
 
 ### Menjalankan Test (Laravel)
 

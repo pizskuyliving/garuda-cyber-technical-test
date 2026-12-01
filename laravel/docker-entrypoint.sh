@@ -26,5 +26,6 @@ done
 php artisan config:clear
 php artisan package:discover --ansi
 php artisan migrate --force
+php artisan db:seed --force   # data contoh (aman dijalankan berulang)
 
 exec php artisan serve --host=0.0.0.0 --port=8000

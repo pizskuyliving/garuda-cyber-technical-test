@@ -40,3 +40,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# File panduan asisten AI bawaan generator (tidak ikut repo)
+AGENTS.md
+CLAUDE.md
