@@ -1,0 +1,7 @@
+# Use this workspace to collaborate
+workspace:
+  id: e391ed5c-e48b-4344-8e47-df233af3ca99
+
+localResources:
+  collections:
+    - ../Garuda Tech Test API
