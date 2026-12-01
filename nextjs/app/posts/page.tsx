@@ -13,7 +13,6 @@ export default async function PostsPage({
   const { page } = await searchParams;
   const current = Math.max(1, Number(page) || 1);
 
-  // Pagination dilakukan di server Laravel: kita hanya minta halaman ke-N
   const res = await api<Paginated<Post>>(`/posts?page=${current}`);
   handleApiError(res);
   const { data: posts, meta } = res.data;

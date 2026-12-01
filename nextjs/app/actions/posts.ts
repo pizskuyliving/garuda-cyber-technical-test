@@ -28,7 +28,6 @@ export async function createPost(_prev: FormState, formData: FormData): Promise<
   redirect(`/posts/${res.data.data.id}`);
 }
 
-// id diikat lewat updatePost.bind(null, id) di halaman edit
 export async function updatePost(id: number, _prev: FormState, formData: FormData): Promise<FormState> {
   const values = readForm(formData);
   const res = await api<PostResponse>(`/posts/${id}`, { method: "PUT", body: values });

@@ -7,7 +7,6 @@ import FieldError from "@/components/FieldError";
 import type { FormState } from "@/lib/types";
 
 export default function LoginForm() {
-  // useActionState: menjalankan Server Action & menyimpan hasilnya (error) di state
   const [state, formAction, pending] = useActionState(login, {} as FormState);
 
   return (

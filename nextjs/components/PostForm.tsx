@@ -7,7 +7,7 @@ import type { FormState, Post } from "@/lib/types";
 
 type Props = {
   action: (prev: FormState, formData: FormData) => Promise<FormState>;
-  post?: Post; // ada = mode edit, kosong = mode create
+  post?: Post; // diisi saat mode edit
 };
 
 export default function PostForm({ action, post }: Props) {

@@ -11,7 +11,7 @@ export default function DeleteButton({ id }: { id: number }) {
     if (!window.confirm("Yakin ingin menghapus post ini?")) return;
 
     startTransition(async () => {
-      const result = await deletePost(id); // sukses -> redirect ke /posts
+      const result = await deletePost(id);
       if (result?.message) setError(result.message);
     });
   }

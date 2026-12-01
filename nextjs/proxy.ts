@@ -2,10 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 /**
- * Pengecekan cepat sebelum halaman dirender:
- * - belum login (tidak ada cookie token) tapi buka /posts -> arahkan ke /login
- * - sudah login tapi buka /login atau /register -> arahkan ke /posts
- * Keamanan sebenarnya tetap di Laravel (token divalidasi di setiap request API).
+ * Redirect optimistis berdasarkan keberadaan cookie. Validasi token tetap dilakukan oleh API.
  */
 export function proxy(request: NextRequest) {
   const hasToken = request.cookies.has("token");

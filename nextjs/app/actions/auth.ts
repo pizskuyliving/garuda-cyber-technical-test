@@ -23,7 +23,6 @@ export async function register(_prev: FormState, formData: FormData): Promise<Fo
   });
 
   if (!res.ok || !res.data.token) {
-    // 422: tampilkan pesan error per field dari Laravel
     return { message: res.data?.message ?? "Registrasi gagal", errors: res.data?.errors, values };
   }
 
@@ -40,7 +39,6 @@ export async function login(_prev: FormState, formData: FormData): Promise<FormS
   });
 
   if (!res.ok || !res.data.token) {
-    // 401: email/password salah, 422: input tidak valid
     return { message: res.data?.message ?? "Login gagal", errors: res.data?.errors, values };
   }
 
@@ -49,7 +47,7 @@ export async function login(_prev: FormState, formData: FormData): Promise<FormS
 }
 
 export async function logout(): Promise<void> {
-  await api("/logout", { method: "POST" }); // hapus token di Laravel
-  await clearToken(); // hapus cookie di browser
+  await api("/logout", { method: "POST" });
+  await clearToken();
   redirect("/login");
 }

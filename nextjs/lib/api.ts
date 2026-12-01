@@ -9,9 +9,7 @@ export type ApiResult<T> = {
 };
 
 /**
- * Satu-satunya tempat yang memanggil Laravel API.
- * Hanya dipakai di server (Server Component / Server Action),
- * sehingga token tidak pernah terlihat oleh browser.
+ * Server-only API client: token dibaca dari cookie dan tidak pernah dikirim ke browser.
  */
 export async function api<T>(
   path: string,
@@ -27,7 +25,7 @@ export async function api<T>(
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
     body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
-    cache: "no-store", // data selalu terbaru
+    cache: "no-store",
   });
 
   const data = await res.json().catch(() => null);

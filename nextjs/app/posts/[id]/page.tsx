@@ -8,7 +8,7 @@ export default async function PostDetailPage({ params }: { params: Promise<{ id:
   const { id } = await params;
 
   const res = await api<{ data: Post }>(`/posts/${id}`);
-  handleApiError(res); // 404 -> halaman Not Found
+  handleApiError(res);
   const post = res.data.data;
 
   return (
@@ -25,7 +25,6 @@ export default async function PostDetailPage({ params }: { params: Promise<{ id:
         <div className="divider my-1" />
         <p className="whitespace-pre-line">{post.content}</p>
 
-        {/* Tombol hanya untuk pemilik. Laravel tetap mengecek lagi (Policy -> 403). */}
         {post.is_owner && (
           <div className="card-actions justify-end mt-4">
             <Link href={`/posts/${post.id}/edit`} className="btn btn-outline btn-sm">

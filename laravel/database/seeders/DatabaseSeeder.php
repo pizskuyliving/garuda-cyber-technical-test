@@ -6,9 +6,8 @@ use App\Models\User;
 use Illuminate\Database\Seeder;
 
 /**
- * Data contoh untuk demo: 2 user + 25 post (3 halaman pagination).
- * Aman dijalankan berulang kali: user tidak dobel, post hanya dibuat jika tabel masih kosong.
- * Tidak memakai Faker agar tetap jalan di image Docker (composer --no-dev).
+ * Data demo: 2 user + 25 post. Idempoten, dan tanpa Faker
+ * agar tetap berjalan di image Docker (composer --no-dev).
  */
 class DatabaseSeeder extends Seeder
 {

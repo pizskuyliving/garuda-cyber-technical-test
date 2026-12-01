@@ -20,7 +20,7 @@ class PostTest extends TestCase
 
     public function test_posts_are_paginated_10_per_page(): void
     {
-        Sanctum::actingAs(User::factory()->create()); // login sebagai user ini
+        Sanctum::actingAs(User::factory()->create());
         Post::factory()->count(15)->create();
 
         $this->getJson('/api/posts')

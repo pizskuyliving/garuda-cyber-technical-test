@@ -1,8 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // cacheComponents & partialPrefetching sengaja tidak diaktifkan:
-  // semua halaman bergantung pada token user (cookie), jadi selalu dirender per request.
+  // cacheComponents tidak diaktifkan: semua halaman bergantung pada sesi user.
   turbopack: {
     rules: {
       "*.css": {

@@ -14,16 +14,15 @@ use Illuminate\Support\Facades\Gate;
 class PostController extends Controller
 {
     /**
-     * GET /api/posts?page=1
-     * Daftar post, 10 per halaman (pagination di server).
+     * GET /api/posts?page=N
      */
     public function index(): AnonymousResourceCollection
     {
-        $posts = Post::with('user')   // ambil data penulis sekaligus (hindari N+1 query)
-            ->latest()                // urutkan dari yang terbaru
-            ->paginate(10);           // LIMIT 10 OFFSET (page-1)*10
+        $posts = Post::with('user') // eager load untuk menghindari N+1 query
+            ->latest()
+            ->paginate(10);
 
-        return PostResource::collection($posts); // 200 + data, links, meta
+        return PostResource::collection($posts);
     }
 
     /**
@@ -31,17 +30,16 @@ class PostController extends Controller
      */
     public function store(StorePostRequest $request): JsonResponse
     {
-        // user_id diisi otomatis dari user yang login lewat relasi posts().
+        // Pemilik diambil dari token, bukan dari input (user_id tidak fillable).
         $post = $request->user()->posts()->create($request->validated());
 
         return (new PostResource($post->load('user')))
             ->response()
-            ->setStatusCode(201); // 201 Created
+            ->setStatusCode(201);
     }
 
     /**
      * GET /api/posts/{post}
-     * Kalau id tidak ada, Laravel otomatis membalas 404 (route model binding).
      */
     public function show(Post $post): PostResource
     {
@@ -53,11 +51,10 @@ class PostController extends Controller
      */
     public function update(UpdatePostRequest $request, Post $post): PostResource
     {
-        // Hak akses (PostPolicy::update) sudah dicek di UpdatePostRequest::authorize().
-        // Bukan pemilik -> 403 Forbidden, sebelum kode ini dijalankan.
+        // Otorisasi (PostPolicy::update) dilakukan di UpdatePostRequest::authorize().
         $post->update($request->validated());
 
-        return new PostResource($post->load('user')); // 200 OK
+        return new PostResource($post->load('user'));
     }
 
     /**
@@ -65,12 +62,12 @@ class PostController extends Controller
      */
     public function destroy(Post $post): JsonResponse
     {
-        Gate::authorize('delete', $post); // bukan pemilik -> 403
+        Gate::authorize('delete', $post);
 
         $post->delete();
 
         return response()->json([
             'message' => 'Post berhasil dihapus',
-        ]); // 200 OK
+        ]);
     }
 }

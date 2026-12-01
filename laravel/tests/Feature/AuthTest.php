@@ -8,7 +8,6 @@ use Tests\TestCase;
 
 class AuthTest extends TestCase
 {
-    // Database dikosongkan & di-migrate ulang untuk setiap test.
     use RefreshDatabase;
 
     public function test_user_can_register(): void

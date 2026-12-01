@@ -14,7 +14,6 @@ export type Post = {
   updated_at: string;
 };
 
-// Bentuk respons pagination dari Laravel API Resource collection
 export type Paginated<T> = {
   data: T[];
   meta: {
@@ -27,13 +26,11 @@ export type Paginated<T> = {
   };
 };
 
-// Bentuk error dari Laravel (401/403/404 punya message, 422 punya errors)
 export type ApiError = {
   message?: string;
   errors?: Record<string, string[]>;
 };
 
-// State form yang dikembalikan Server Action ke useActionState
 export type FormState = {
   message?: string;
   errors?: Record<string, string[]>;

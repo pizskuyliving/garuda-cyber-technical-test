@@ -1,7 +1,6 @@
 import { cookies } from "next/headers";
 
-// Token Sanctum disimpan di cookie httpOnly:
-// browser mengirimnya otomatis ke server Next.js, tapi JavaScript di browser tidak bisa membacanya (aman dari XSS).
+// Token Sanctum disimpan di cookie httpOnly agar tidak bisa dibaca JavaScript (mitigasi XSS).
 const TOKEN_COOKIE = "token";
 
 export async function getToken(): Promise<string | undefined> {
@@ -12,9 +11,9 @@ export async function setToken(token: string): Promise<void> {
   (await cookies()).set(TOKEN_COOKIE, token, {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.COOKIE_SECURE === "true", // aktifkan saat sudah HTTPS
+    secure: process.env.COOKIE_SECURE === "true",
     path: "/",
-    maxAge: 60 * 60 * 24 * 7, // 7 hari
+    maxAge: 60 * 60 * 24 * 7,
   });
 }
 

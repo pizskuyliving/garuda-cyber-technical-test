@@ -21,7 +21,7 @@ return Application::configure(basePath: dirname(__DIR__))
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
 
-        // Pesan 404 yang rapi untuk API (tanpa detail internal seperti nama class & trace).
+        // 404 ringkas untuk API, tanpa membocorkan detail internal.
         $exceptions->render(function (NotFoundHttpException $e, Request $request) {
             if ($request->is('api/*')) {
                 return response()->json(['message' => 'Data tidak ditemukan'], 404);

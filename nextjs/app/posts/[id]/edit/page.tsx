@@ -23,6 +23,5 @@ export default async function EditPostPage({ params }: { params: Promise<{ id: s
     );
   }
 
-  // bind: "mengunci" id post sebagai argumen pertama updatePost
   return <PostForm action={updatePost.bind(null, post.id)} post={post} />;
 }

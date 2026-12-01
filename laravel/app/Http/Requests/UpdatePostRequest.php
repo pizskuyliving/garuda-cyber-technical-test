@@ -7,9 +7,7 @@ use Illuminate\Foundation\Http\FormRequest;
 class UpdatePostRequest extends FormRequest
 {
     /**
-     * Cek hak akses SEBELUM validasi: bukan pemilik langsung 403,
-     * tidak perlu repot memvalidasi datanya dulu.
-     * can('update', $post) akan memanggil PostPolicy::update().
+     * Otorisasi dijalankan sebelum validasi, sehingga non-pemilik langsung mendapat 403.
      */
     public function authorize(): bool
     {
