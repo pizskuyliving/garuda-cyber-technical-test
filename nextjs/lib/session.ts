@@ -12,7 +12,7 @@ export async function setToken(token: string): Promise<void> {
   (await cookies()).set(TOKEN_COOKIE, token, {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: process.env.COOKIE_SECURE === "true", // aktifkan saat sudah HTTPS
     path: "/",
     maxAge: 60 * 60 * 24 * 7, // 7 hari
   });

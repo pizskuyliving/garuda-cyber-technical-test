@@ -1,0 +1,44 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: garuda_test
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: secret
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d garuda_test"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  laravel:
+    build: ./laravel
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "false"
+      DB_CONNECTION: pgsql
+      DB_HOST: db # nama service di atas, bukan 127.0.0.1
+      DB_PORT: 5432
+      DB_DATABASE: garuda_test
+      DB_USERNAME: postgres
+      DB_PASSWORD: secret
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  nextjs:
+    build: ./nextjs
+    environment:
+      API_URL: http://laravel:8000/api # server Next.js memanggil Laravel lewat jaringan Docker
+      COOKIE_SECURE: "false" # true kalau sudah pakai HTTPS
+    ports:
+      - "3000:3000"
+    depends_on:
+      - laravel
+
+volumes:
+  pgdata:
