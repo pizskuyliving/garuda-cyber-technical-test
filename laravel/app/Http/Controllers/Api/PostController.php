@@ -20,6 +20,7 @@ class PostController extends Controller
     {
         $posts = Post::with('user') // eager load untuk menghindari N+1 query
             ->latest()
+            ->latest('id') // urutan stabil jika created_at sama
             ->paginate(10);
 
         return PostResource::collection($posts);

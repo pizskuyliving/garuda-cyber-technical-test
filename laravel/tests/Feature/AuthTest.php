@@ -86,4 +86,12 @@ class AuthTest extends TestCase
     {
         $this->getJson('/api/user')->assertStatus(401);
     }
+
+    public function test_protected_route_returns_json_401_without_accept_header(): void
+    {
+        // Klien seperti curl/browser tidak mengirim Accept: application/json.
+        $this->get('/api/posts')
+            ->assertStatus(401)
+            ->assertJson(['message' => 'Unauthenticated.']);
+    }
 }
